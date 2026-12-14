@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        #result{
+            border: 1px solid black;
+            height: 150px;
+            width: 500px;
+
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    <div>
+    <h2>Add Student</h2>
+    <input id="Id" type="text" placeholder="Student ID">
+    <br><br>
+    <input id="fname" type="text" placeholder="First Name">
+    <br><br>
+    <input id="lname" type="text" placeholder="Last Name">
+    <br><br>
+    <input id="course" type="text" placeholder="Course">
+    <br><br>
+    <input id="age" type="text" placeholder="Age">
+    <br><br>
+    <button id="add" onclick="add()">Add Student</button>
+    <br><br>
+    <!-- <textarea id="result"></textarea> -->
+     <div id="result"></div>
+    </div>
+    <script>
+        const student ={}
+        let studentlist =[]
+        function add(){
+         student.stuid=document.getElementById("Id").value 
+         student.fname=document.getElementById("fname").value 
+         student.lname=document.getElementById("lname").value 
+         student.course=document.getElementById("course").value
+         student.age=document.getElementById("age").value 
+         
+        console.log(student)
+        studentlist.push(student)
+        console.log(studentlist)
+         
+        const data = JSON.stringify(studentlist)
+        localStorage.setItem("studentdata" ,data)
+
+        let result = document.getElementById("result").innerHTML=
+        "ID: "+ student.stuid+ "<br>"+ "First Name: "+ student.fname + "<br>" + 
+        "Last Name: "+ student.lname+ "<br>"+ "Course: "+ student.course + "<br>" + 
+        "Age: "+ student.age;
+
+        }
+
+    </script>
+        
+</body>
+</html>

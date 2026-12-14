@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,td,th{
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 20px;
+            background-color:lightyellow;
+
+        }
+        th{
+           background-color:pink;
+           color: black;
+           font-weight: 10px;
+        }
+        button{
+            width:100px;
+            height: 30px;
+            background-color:violet;
+            border-radius: 2px;
+            color: black;
+            
+
+        }
+       button:hover {
+       background-color:lightgreen;
+       color: black;
+}
+    </style>
+</head>
+<body>
+    <h1>Products</h1>
+    <button onclick="show()">Show Data</button>
+    <br><br>
+    <table id="Table">
+    <thead>
+        <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Price</th>
+        </tr>
+    </thead>
+    <tbody id="tbody">
+
+    </tbody>
+
+    </table>
+    <script>
+        function show(){
+        // let table=document.createElement(table)
+
+        let tbody=document.getElementById("tbody")
+        
+        //fetch
+        fetch("https://dummyjson.com/products")
+        .then((res)=>{
+            return res.json()
+        })
+        .then((data)=>{
+            let table=data.products
+            const showdata=table.map((value)=>{
+                return `
+                <tr>
+                    <td>${value.id}</td>
+                    <td>${value.title}</td>
+                    <td><img src="${value.images[0]}" width="80px"></td>
+                    <td>${value.price}</td>
+
+                </tr>`
+               
+
+            }).join("")
+            tbody.innerHTML=showdata
+           
+        })
+
+    }
+    </script>
+   
+    
+</body>
+</html>

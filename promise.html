@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <p id="p1"></p> -->
+<script>
+// function show(msg){
+//     let para=document.createElement("p");
+//     para.textContent=msg;
+//     document.body.appendChild(para);
+// }
+function login(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        //show("login successful")
+        resolve("login successful")
+      },2000);
+    });
+}
+
+function getdata(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        resolve("Data Get successfully")
+      },3000);
+    });
+}
+
+function makeorder(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        resolve("order placed successfully")
+      },4000);
+     });
+
+    }
+function makepayement(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        resolve("Payment made successfully")
+      },5000);
+     });
+    }
+
+function logout(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        resolve("logout successfully")
+      },6000);
+     });
+    }
+
+login()
+.then((res)=>{
+    console.log(res)
+    return getdata()
+})
+.then((res)=>{
+    console.log(res)
+    return makeorder()
+})
+.then((res)=>{
+    console.log(res)
+    return makepayement()
+})
+.then((res)=>{
+    console.log(res)
+    return logout()
+})
+.then((res)=>{
+    console.log(res)
+})
+
+
+// .then(orderplace)
+// .then(makepayement)
+// .catch((error) => {
+//     console.log("Something went wrong:", error);
+//   });
+
+
+    
+
+    // login()
+    //   .then(orderplace)
+    //   .then(makepayment)
+    //   .catch((error) => {
+    //     showMessage("Error: " + error);
+    //   });
+ 
+
+
+
+    </script>
+    </body>
+</html>

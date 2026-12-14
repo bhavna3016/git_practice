@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="processStart()">Start Process</button>
+    <p id="p1"></p>
+    <br>
+    <button onclick="on()">Data On</button>
+    <p id="p2"></p>
+    <br>
+    <button onclick="off()">Data Off</button>
+    <p id="p3"></p>
+    
+    
+</body>
+<script>
+  
+  let internet = false;
+
+    function on() {
+        internet = true;
+        document.getElementById("p2").textContent = "Internet ON ✅";
+         document.getElementById("p3").textContent = "";
+    }
+
+    function off() {
+        internet = false;
+        document.getElementById("p3").textContent = "Internet OFF ❌";
+        document.getElementById("p2").textContent = "";+
+    }
+  function processStart(){
+  function process(){
+    return new Promise((resolve,reject)=>{
+    setTimeout(()=>{
+        if(internet){
+        resolve("login successful")}
+        else{
+        reject("Error")
+        }
+    },);
+
+    })
+    
+}
+process()
+.then((res)=>{
+    let p1 = document.getElementById('p1').textContent=res
+    // return getdata()
+})
+.catch((res)=>{
+   let p1 = document.getElementById('p1').textContent=res
+})
+
+  }
+</script>
+</html>

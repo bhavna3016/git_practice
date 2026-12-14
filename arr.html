@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1">Odd number</h1>
+    <p id="p1"></p>
+    <h1 id="h2">Even number</h1>
+    <p id="p2"></p>
+    <h1 id="h3">Array after adding 1</h1>
+    <p id="p3"></p>
+    
+    <script>
+        let arr = [1,2,3,4,5,6,7]
+        console.log(arr)
+        let odd = arr.filter((values) => {
+            return values%2!=0
+        }
+        )
+        console.log(odd)
+        let even = arr.filter((values) => {
+            return values%2==0
+        }
+        )
+        console.log(even)
+        let map1 = arr.map(function arr(x){
+            return x+1
+        })
+        
+       //array pf object
+
+        let p1=document.getElementById("p1").innerHTML=odd;
+        let p2=document.getElementById("p2").innerHTML=even;
+        let p3=document.getElementById("p3").innerHTML=map1;
+    </script>
+    
+</body>
+</html>
